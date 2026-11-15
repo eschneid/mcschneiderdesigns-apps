@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockopolis — Block Puzzle | McSchneider Design Studios</title>
+<meta name="description" content="Blockopolis is a block puzzle game: fill rows and columns to clear them, take on a new 3-minute Daily Rush every day, and race family and friends on your own private leaderboards. Free on Android.">
+<link rel="canonical" href="https://www.mcschneiderdesigns.com/blockopolis/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="McSchneider Design Studios">
+<meta property="og:url" content="https://www.mcschneiderdesigns.com/blockopolis/">
+<meta property="og:title" content="Blockopolis — Block Puzzle">
+<meta property="og:description" content="Fit the blocks, clear the board, and top today's 3-minute Daily Rush. Free on Android.">
+<meta property="og:image" content="https://www.mcschneiderdesigns.com/blockopolis/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Blockopolis app icon, a smiling yellow block, beside screenshots of a game in progress and the Daily Rush intro screen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blockopolis — Block Puzzle">
+<meta name="twitter:description" content="Fit the blocks, clear the board, and top today's 3-minute Daily Rush.">
+<meta name="twitter:image" content="https://www.mcschneiderdesigns.com/blockopolis/img/og.jpg">
+
+<link rel="icon" href="/icons/blockopolis.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;--bg2:#0f0f0f;--bg-card:#131313;
+  --orange:#F7941D;--orange-dark:#c47614;--orange-glow:rgba(247,148,29,0.25);
+  --white:#FFFFFF;--text:#DADADA;--muted:#5e5e5e;
+  --border:rgba(247,148,29,0.13);--border-h:rgba(247,148,29,0.45);
+  /* Blockopolis product accents — sampled from the app itself (#5841A3 backdrop, #FFD91C titles),
+     the purple lifted so it reads on the near-black page */
+  --bk:#7B66D9;--bk-soft:#B3A6F5;--bk-glow:rgba(110,88,210,.32);
+  --bk-border:rgba(123,102,217,.24);--bk-border-h:rgba(123,102,217,.6);
+  --gold:#FFD91C;
+}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:clip}
+
+#circuit{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* ── NAV (shared with the studio site) ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 48px;display:flex;align-items:center;justify-content:space-between;
+  transition:background .35s,backdrop-filter .35s,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{background:rgba(8,8,8,.92);backdrop-filter:blur(14px);border-color:var(--border)}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo{width:38px;height:38px;border-radius:50%;display:block}
+.nav-name{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);letter-spacing:.04em}
+.nav-name b{color:var(--orange)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-cta{color:var(--orange)!important;border:1px solid rgba(247,148,29,.5)!important;padding:7px 20px;border-radius:4px;transition:background .2s,color .2s!important}
+.nav-cta:hover{background:var(--orange)!important;color:#000!important}
+
+/* ── FOCUS ── */
+a:focus-visible,button:focus-visible{outline:2px solid var(--bk-soft);outline-offset:3px;border-radius:4px}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--bk);color:#fff;padding:10px 18px;border-radius:0 0 6px 0;
+  font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px;text-decoration:none;
+}
+.skip:focus{left:0}
+
+/* ── APP HERO ── */
+#hero{
+  position:relative;z-index:1;
+  padding:150px 40px 90px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);
+  gap:70px;align-items:center;max-width:1120px;margin:0 auto;
+  /* glow drawn as a background so it can never widen the scroll area */
+  background:radial-gradient(680px 560px at 22% 26%,var(--bk-glow),transparent 70%);
+}
+.hero-eyebrow{
+  font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--bk-soft);
+  margin-bottom:24px;
+}
+.app-head{display:flex;align-items:center;gap:20px;margin-bottom:24px}
+.app-head img{
+  width:88px;height:88px;border-radius:20px;display:block;
+  box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 34px var(--bk-glow);
+}
+.bk-title{
+  font-family:'Orbitron',sans-serif;font-size:clamp(30px,5vw,52px);
+  font-weight:900;color:var(--white);line-height:1.02;letter-spacing:-.01em;
+}
+.bk-kicker{
+  font-family:'Rajdhani',sans-serif;font-size:clamp(14px,2vw,17px);font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--bk-soft);margin-top:8px;
+}
+.hero-lede{font-size:18px;color:#9a9aa5;line-height:1.75;max-width:520px;margin-bottom:34px}
+.hero-lede strong{color:var(--text);font-weight:500}
+
+/* ── STORE BUTTONS ── */
+.store-row{display:flex;gap:11px;flex-wrap:wrap}
+.store-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none;padding:11px 20px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);
+  transition:border-color .22s,background .22s,transform .22s;
+}
+.store-btn:hover{border-color:var(--bk-border-h);background:rgba(123,102,217,.10);transform:translateY(-2px)}
+.store-btn-text{display:flex;flex-direction:column;gap:2px}
+.store-sub{font-size:10px;color:var(--muted);line-height:1}
+.store-name{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;color:var(--white);line-height:1.2}
+
+/* ── SHOTS ── */
+.shot{
+  display:block;width:100%;height:auto;
+  border-radius:24px;border:1px solid var(--bk-border);
+  box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 46px rgba(123,102,217,.18);
+  background:#1C1632;
+  /* Reserve the box explicitly: an unloaded lazy image carrying srcset/sizes
+     does not derive its aspect ratio from the width/height attributes. */
+  aspect-ratio:600/1203;
+}
+.hero-shot{width:100%;max-width:320px;margin:0 auto}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1}
+.sec{padding:96px 40px;border-top:1px solid rgba(255,255,255,.05)}
+.sec-alt{background:var(--bg2)}
+.sec-inner{max-width:1080px;margin:0 auto}
+.sec-label{
+  display:inline-block;font-family:'Rajdhani',sans-serif;font-size:11px;
+  font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--bk-soft);margin-bottom:12px;
+}
+.sec-title{
+  font-family:'Orbitron',sans-serif;font-size:clamp(21px,3.2vw,34px);
+  font-weight:700;color:var(--white);letter-spacing:-.01em;line-height:1.25;
+}
+.sec-title span{color:var(--bk-soft)}
+.sec-lede{font-size:16px;color:#8a8a95;line-height:1.8;max-width:580px;margin-top:16px}
+
+.split{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:60px;align-items:center;margin-top:48px}
+.split-rev{grid-template-columns:minmax(0,1fr) minmax(0,290px)}
+.split-rev .split-media{order:2}
+
+/* ── FEATURE LIST ── */
+.feats{display:grid;gap:26px;margin-top:34px}
+.feat h3{
+  font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;
+  letter-spacing:.03em;color:var(--white);margin-bottom:6px;
+  display:flex;align-items:center;gap:10px;
+}
+.feat h3::before{
+  content:'';flex:none;width:7px;height:7px;border-radius:2px;
+  background:var(--bk);box-shadow:0 0 10px var(--bk-glow);
+}
+.feat p{font-size:15px;color:#8a8a95;line-height:1.75;padding-left:17px}
+.feat-gold h3::before{background:var(--gold);box-shadow:0 0 10px rgba(255,217,28,.4)}
+.feats-2col{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px 56px;margin-top:54px}
+
+/* ── SCORE TABLE ── */
+.scores{
+  margin-top:54px;border:1px solid var(--bk-border);border-radius:14px;overflow:hidden;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  background:rgba(123,102,217,.04);
+}
+.score{padding:20px 22px;border-right:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.score b{
+  display:block;font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;color:var(--gold);
+  letter-spacing:.01em;margin-bottom:4px;
+}
+.score span{font-size:13px;color:#8a8a95;line-height:1.5}
+
+/* ── PAIR (two shots side by side) ── */
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,290px));justify-content:center;gap:52px;margin-top:48px;align-items:start}
+.pair figure{margin:0}
+figcaption{
+  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-top:16px;text-align:center;
+}
+
+/* ── CTA ── */
+#get{padding:104px 40px;text-align:center;border-top:1px solid var(--border);background:var(--bg2)}
+.cta-inner{max-width:620px;margin:0 auto}
+.cta-icon{width:74px;height:74px;border-radius:17px;margin:0 auto 24px;display:block;box-shadow:0 0 34px var(--bk-glow)}
+.cta-title{font-family:'Orbitron',sans-serif;font-size:clamp(20px,3.2vw,32px);font-weight:700;color:var(--white);margin-bottom:14px}
+.cta-sub{font-size:16px;color:#8a8a95;line-height:1.8;margin-bottom:34px}
+#get .store-row{justify-content:center}
+.cta-meta{margin-top:30px;font-size:13px;color:var(--muted)}
+.cta-meta a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.cta-meta a:hover{color:var(--bk-soft)}
+
+/* ── FOOTER (shared with the studio site) ── */
+footer{
+  padding:36px 48px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;position:relative;z-index:1;
+}
+.footer-brand{display:flex;align-items:center;gap:9px}
+.footer-logo{width:30px;height:30px;border-radius:50%;display:block}
+.footer-name{font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;color:var(--white)}
+.footer-name b{color:var(--orange)}
+.footer-links{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+.footer-links a{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--orange)}
+.footer-copy{font-size:12px;color:var(--muted)}
+.footer-sep{width:1px;height:12px;background:rgba(255,255,255,.15);align-self:center}
+
+/* ── FADE-IN ── */
+.fi{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fi.in{opacity:1;transform:translateY(0)}
+.fi-d1{transition-delay:.1s}.fi-d2{transition-delay:.2s}.fi-d3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;gap:48px;padding:126px 24px 72px;text-align:left}
+  .hero-lede{max-width:none}
+  .split,.split-rev{grid-template-columns:1fr;gap:44px}
+  .split-rev .split-media{order:0}
+  /* width:100% is required — auto side margins stop a grid item stretching,
+     which would shrink-wrap it to an unloaded image's zero width */
+  .split-media,.hero-shot{width:100%;max-width:310px;margin-left:auto;margin-right:auto}
+}
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .sec,#get{padding-left:22px;padding-right:22px}
+  .sec{padding-top:68px;padding-bottom:68px}
+  #get{padding-top:76px;padding-bottom:76px}
+  .app-head{gap:15px}
+  .app-head img{width:68px;height:68px;border-radius:16px}
+  .feats-2col{grid-template-columns:1fr}
+  footer{padding:28px 20px;flex-direction:column;align-items:center;text-align:center}
+  .footer-links{justify-content:center}
+}
+
+/* ── REDUCED MOTION ── */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fi{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .store-btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="circuit" aria-hidden="true"></canvas>
+
+<nav id="nav">
+  <a href="/" class="nav-brand">
+    <img class="nav-logo" src="/icons/mcs-logo.png" alt="" width="38" height="38">
+    <span class="nav-name"><b>McS</b> Design Studios</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#apps">Apps</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="mailto:support@mcschneiderdesigns.com" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<header id="hero">
+  <div>
+    <p class="hero-eyebrow">McSchneider Design Studios</p>
+    <div class="app-head">
+      <img src="/icons/blockopolis.png" alt="Blockopolis app icon" width="88" height="88">
+      <div>
+        <h1 class="bk-title">Blockopolis</h1>
+        <p class="bk-kicker">Block Puzzle</p>
+      </div>
+    </div>
+    <p class="hero-lede">Drag blocks onto the board and fill whole rows and columns to clear them. Play endless Classic games at your own pace, then take on <strong>a new 3-minute Daily Rush every day</strong> — the same board and pieces for everyone, so you can find out who in the family really is the best.</p>
+    <div class="store-row">
+      <a href="https://play.google.com/store/apps/details?id=com.mcschneidergamingstudios.blockopolis" class="store-btn" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="22" viewBox="0 0 24 27" fill="none" aria-hidden="true" focusable="false">
+          <path d="M1.5.8C.9 1.1.5 1.8.5 2.8V24c0 1 .4 1.7 1 2l.1.1L14.3 13.5v-.3L1.6.7 1.5.8z" fill="#4285F4"/>
+          <path d="M18.5 17.8l-4.2-4.3v-.3l4.2-4.2.1.1 5 2.8c1.4.8 1.4 2.1 0 2.9l-5 2.8-.1.1z" fill="#FBBC04"/>
+          <path d="M18.6 17.7l-4.3-4.2L1 26.7c.5.5 1.3.6 2.1.1l15.5-9.1z" fill="#EA4335"/>
+          <path d="M18.6 9.3L3.1.2C2.3-.3 1.5-.2 1 .3l13.3 13.2 4.3-4.2z" fill="#34A853"/>
+        </svg>
+        <span class="store-btn-text">
+          <span class="store-sub">Get it on</span>
+          <span class="store-name">Google Play</span>
+        </span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-shot">
+    <img class="shot" src="img/gameplay.jpg"
+         srcset="img/gameplay.jpg 600w, img/gameplay@2x.jpg 981w"
+         sizes="(max-width:900px) 310px, 320px"
+         width="600" height="1203" fetchpriority="high" decoding="async"
+         alt="A Blockopolis game in progress: a score of 320 under a best of 51,400, an empty Reward Meter, and a sloth dozing on a branch above the 8 by 8 board. Orange, blue and pink blocks fill the lower rows, and three pieces wait in the tray below.">
+  </div>
+</header>
+
+<!-- ══ HOW IT PLAYS ══ -->
+<section id="play" class="sec sec-alt">
+  <div class="sec-inner">
+    <span class="sec-label fi">How it plays</span>
+    <h2 class="sec-title fi fi-d1">Easy to pick up, <span>hard to put down</span></h2>
+    <p class="sec-lede fi fi-d2">If you've played a block puzzle before, you already know how to start. The fun is in chasing the big scores.</p>
+
+    <div class="split">
+      <div class="split-media fi">
+        <img class="shot" src="img/home.jpg" loading="lazy" decoding="async"
+             srcset="img/home.jpg 600w, img/home@2x.jpg 981w"
+             sizes="(max-width:900px) 310px, 290px"
+             width="600" height="1203"
+             alt="The Blockopolis home screen: the name spelled out in coloured letter blocks with a googly-eyed yellow block on top, and the line 'Fill rows and columns to clear them!' Below are a green Classic button for endless play, an orange Daily Rush button showing today's best of 7,120, and buttons for the leaderboard, my groups, how to play and settings.">
+      </div>
+      <div class="fi fi-d1">
+        <div class="feats">
+          <div class="feat">
+            <h3>Three pieces at a time</h3>
+            <p>Drag each one onto the 8×8 board. Place all three and you get three more. The game ends when none of the pieces left will fit.</p>
+          </div>
+          <div class="feat">
+            <h3>Fill a line, clear a line</h3>
+            <p>Complete any row or column and it clears. Clear several with one piece and the points climb fast.</p>
+          </div>
+          <div class="feat">
+            <h3>Classic: endless play</h3>
+            <p>No timer, no pressure — just you against your own high score. A game in progress saves itself, so you can put it down and pick it up later from the home screen.</p>
+          </div>
+          <div class="feat feat-gold">
+            <h3>Power-ups when you earn them</h3>
+            <p>Your points fill the Reward Meter. When it's full, choose a reward: <strong>Rotate</strong> to turn any piece in your tray, or <strong>Undo</strong> to take back your last round.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scores fi" role="list" aria-label="Scoring">
+      <div class="score" role="listitem"><b>×10</b><span>Keep clearing to build a combo multiplier</span></div>
+      <div class="score" role="listitem"><b>+300</b><span>Cross: a row and a column with one piece</span></div>
+      <div class="score" role="listitem"><b>+750</b><span>Clear a line that's all one colour</span></div>
+      <div class="score" role="listitem"><b>+2,000</b><span>Empty the whole board</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DAILY RUSH ══ -->
+<section id="daily" class="sec">
+  <div class="sec-inner">
+    <span class="sec-label fi">Daily Rush</span>
+    <h2 class="sec-title fi fi-d1">Three minutes. <span>Same board for everyone.</span></h2>
+    <p class="sec-lede fi fi-d2">This is what makes Blockopolis different. Every day there's one new challenge, and everybody plays exactly the same one.</p>
+
+    <div class="split split-rev">
+      <div class="fi">
+        <div class="feats">
+          <div class="feat feat-gold">
+            <h3>A fair fight, every day</h3>
+            <p>Everyone gets the same board and the same pieces that day. Nobody wins on lucky pieces — the best score really is the best player.</p>
+          </div>
+          <div class="feat">
+            <h3>Your first run is the one that counts</h3>
+            <p>Only your first run of the day goes on the leaderboard. Play again as much as you like — those are practice.</p>
+          </div>
+          <div class="feat">
+            <h3>Always the full three minutes</h3>
+            <p>There are no power-ups in the Daily Rush. If no piece fits, the board wipes and you lose 250 points, but the clock keeps running.</p>
+          </div>
+          <div class="feat">
+            <h3>A new challenge at midnight</h3>
+            <p>The next Daily Rush unlocks at midnight Eastern time, and your first run each day is always ad-free.</p>
+          </div>
+        </div>
+      </div>
+      <div class="split-media fi fi-d1">
+        <img class="shot" src="img/daily-rush.jpg" loading="lazy" decoding="async"
+             srcset="img/daily-rush.jpg 600w, img/daily-rush@2x.jpg 981w"
+             sizes="(max-width:900px) 310px, 290px"
+             width="600" height="1203"
+             alt="The Daily Rush intro screen: 'A new challenge every day.' You have 3 minutes to score as many points as you can. Everyone gets the same board and pieces today. Your first run each day counts on the global leaderboard; replays are practice. No power-ups — if you get stuck, the board resets and you lose 250 points. A tip says combos, same-colour lines and clearing the whole board score big. 'Your ranked run is ready!' sits above Back and Start buttons.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LEADERBOARDS & REPLAYS ══ -->
+<section id="leaderboards" class="sec sec-alt">
+  <div class="sec-inner">
+    <span class="sec-label fi">Leaderboards &amp; replays</span>
+    <h2 class="sec-title fi fi-d1">See where you rank — <span>and how they did it</span></h2>
+    <p class="sec-lede fi fi-d2">Because everyone played the same board, you can watch exactly how the person above you got there.</p>
+
+    <div class="pair">
+      <figure class="fi">
+        <img class="shot" src="img/leaderboard.jpg" loading="lazy" decoding="async"
+             srcset="img/leaderboard.jpg 600w, img/leaderboard@2x.jpg 981w"
+             sizes="290px"
+             width="600" height="1203"
+             alt="The Blockopolis leaderboard with tabs for Daily Rush, All-Time and Weekly, and for Everyone or the Family group. A countdown reads 'New challenge in 6h 38m' beside a Yesterday button. Nine players are ranked by initials, from RDM on 12,390 down to SAM on 3,950, each with a play button to watch their run.">
+        <figcaption>Daily, weekly and all-time</figcaption>
+      </figure>
+      <figure class="fi fi-d1">
+        <img class="shot" src="img/replay.jpg" loading="lazy" decoding="async"
+             srcset="img/replay.jpg 600w, img/replay@2x.jpg 981w"
+             sizes="290px"
+             width="600" height="1203"
+             alt="A replay titled 'Shelly's Run — Today's Daily Rush replay', at a score of 240 with 2:51 left on the clock. The board shows the blocks placed so far and the three pieces in the tray, with speed, restart and close buttons below.">
+        <figcaption>Watch someone's run, move by move</figcaption>
+      </figure>
+    </div>
+
+    <div class="feats feats-2col fi">
+      <div class="feat">
+        <h3>Everyone, or just your people</h3>
+        <p>Flip between the global leaderboard and any of your groups, across today's Daily Rush, this week, or all time. Missed the end of the day? <strong>Yesterday</strong> shows the final results.</p>
+      </div>
+      <div class="feat">
+        <h3>Replay any run in your group</h3>
+        <p>Tap the play button next to a group member's Daily Rush score to watch their whole run, piece by piece, at the speed you choose. To keep things fair, today's runs only unlock once you've played today's challenge yourself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GROUPS ══ -->
+<section id="groups" class="sec">
+  <div class="sec-inner">
+    <span class="sec-label fi">Groups</span>
+    <h2 class="sec-title fi fi-d1">A private leaderboard <span>for family &amp; friends</span></h2>
+    <p class="sec-lede fi fi-d2">Start a group, share the code, and you have your own little competition going — with its own leaderboards and bragging rights.</p>
+
+    <div class="pair">
+      <figure class="fi">
+        <img class="shot" src="img/groups.jpg" loading="lazy" decoding="async"
+             srcset="img/groups.jpg 600w, img/groups@2x.jpg 981w"
+             sizes="290px"
+             width="600" height="1203"
+             alt="The My Groups screen, headed 'Your own private leaderboards'. You appear as ERS, Eric, with a pencil to edit. One group, Family, is listed with invite code K7RM2X. Below are a 'Start a group' field with a Create button and a 'Join a group' invite-code field with a Join button.">
+        <figcaption>Start one, or join with a code</figcaption>
+      </figure>
+      <figure class="fi fi-d1">
+        <img class="shot" src="img/group-playing.jpg" loading="lazy" decoding="async"
+             srcset="img/group-playing.jpg 600w, img/group-playing@2x.jpg 981w"
+             sizes="290px"
+             width="600" height="1203"
+             alt="The Family group page with invite code K7RM2X and a Share button, and a banner reading 'Today's Daily Rush is up for grabs — who'll top the board?' Eight members are listed by initials and name, with green Playing badges beside the two who are playing right now. Group Leaderboard, Leave Group and Back buttons sit below.">
+        <figcaption>See who's playing right now</figcaption>
+      </figure>
+    </div>
+
+    <div class="feats feats-2col fi">
+      <div class="feat">
+        <h3>Invite with a code</h3>
+        <p>Create a group from <strong>My Groups</strong> and tap <strong>Share</strong> to send its invite code to family and friends. They enter the code to join.</p>
+      </div>
+      <div class="feat">
+        <h3>Up to three groups</h3>
+        <p>One for the family, one for the office, one for the friends who take it far too seriously.</p>
+      </div>
+      <div class="feat feat-gold">
+        <h3>Who's on right now</h3>
+        <p>Each group shows who's playing at this moment, and congratulates the winner of yesterday's Daily Rush.</p>
+      </div>
+      <div class="feat">
+        <h3>No account needed</h3>
+        <p>Pick your initials and a name and you're in. There's no sign-up, and you can delete your data from Settings at any time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section id="get">
+  <div class="cta-inner fi">
+    <img class="cta-icon" src="/icons/blockopolis.png" alt="" width="74" height="74">
+    <h2 class="cta-title">Top today's Daily Rush</h2>
+    <p class="cta-sub">Blockopolis is free on Android.</p>
+    <div class="store-row">
+      <a href="https://play.google.com/store/apps/details?id=com.mcschneidergamingstudios.blockopolis" class="store-btn" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="22" viewBox="0 0 24 27" fill="none" aria-hidden="true" focusable="false">
+          <path d="M1.5.8C.9 1.1.5 1.8.5 2.8V24c0 1 .4 1.7 1 2l.1.1L14.3 13.5v-.3L1.6.7 1.5.8z" fill="#4285F4"/>
+          <path d="M18.5 17.8l-4.2-4.3v-.3l4.2-4.2.1.1 5 2.8c1.4.8 1.4 2.1 0 2.9l-5 2.8-.1.1z" fill="#FBBC04"/>
+          <path d="M18.6 17.7l-4.3-4.2L1 26.7c.5.5 1.3.6 2.1.1l15.5-9.1z" fill="#EA4335"/>
+          <path d="M18.6 9.3L3.1.2C2.3-.3 1.5-.2 1 .3l13.3 13.2 4.3-4.2z" fill="#34A853"/>
+        </svg>
+        <span class="store-btn-text">
+          <span class="store-sub">Get it on</span>
+          <span class="store-name">Google Play</span>
+        </span>
+      </a>
+    </div>
+    <p class="cta-meta">
+      <a href="https://eschneid.github.io/mcschneiderdesigns-apps/blockopolis-support.html" target="_blank" rel="noopener noreferrer">How to play &amp; support</a>
+      &nbsp;·&nbsp;
+      <a href="https://eschneid.github.io/mcschneiderdesigns-apps/blockopolis-privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:support@mcschneiderdesigns.com">support@mcschneiderdesigns.com</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">
+    <img class="footer-logo" src="/icons/mcs-logo.png" alt="" width="30" height="30" loading="lazy">
+    <span class="footer-name"><b>McS</b>chneider Design Studios</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="/#apps">Apps</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="mailto:support@mcschneiderdesigns.com">Contact</a></li>
+    <li class="footer-sep"></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61590906155353" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+    <li><a href="https://x.com/McSchneiderDsn" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+    <li><a href="https://www.tiktok.com/@mcschneiderstudios" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+    <li><a href="https://www.instagram.com/mcschneiderstudios" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+    <li><a href="https://www.youtube.com/@McSchneiderStudios" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 McSchneider Design Studios</p>
+</footer>
+
+<script>
+// ── Circuit board background (matches the studio site) ────────────────────────
+(function(){
+  const cv = document.getElementById('circuit');
+  if(!cv) return;
+  const cx = cv.getContext('2d');
+  const G = 48;
+  let lines=[], pulses=[], lastP=0;
+
+  function resize(){
+    cv.width=window.innerWidth; cv.height=window.innerHeight;
+    lines=[];
+    const cols=Math.ceil(cv.width/G)+1, rows=Math.ceil(cv.height/G)+1;
+    for(let i=0;i<80;i++){
+      const gx=Math.floor(Math.random()*cols)*G;
+      const gy=Math.floor(Math.random()*rows)*G;
+      const h=Math.random()>.5;
+      const len=(Math.floor(Math.random()*6)+2)*G;
+      const purple=Math.random()>.45;
+      lines.push({x1:gx,y1:gy,x2:h?gx+len:gx,y2:h?gy:gy+len,
+        c:purple?'#7B66D9':'#F7941D',a:Math.random()*.06+.012,dot:Math.random()>.35});
+    }
+  }
+
+  function frame(ts){
+    cx.clearRect(0,0,cv.width,cv.height);
+    for(const l of lines){
+      cx.beginPath();cx.moveTo(l.x1,l.y1);cx.lineTo(l.x2,l.y2);
+      cx.strokeStyle=l.c;cx.globalAlpha=l.a;cx.lineWidth=1;cx.stroke();
+      if(l.dot){
+        cx.globalAlpha=l.a*2.8;
+        cx.fillStyle=l.c;
+        cx.beginPath();cx.arc(l.x1,l.y1,2.5,0,Math.PI*2);cx.fill();
+        cx.beginPath();cx.arc(l.x2,l.y2,2.5,0,Math.PI*2);cx.fill();
+      }
+    }
+    if(ts-lastP>700&&lines.length){
+      pulses.push({l:lines[Math.floor(Math.random()*lines.length)],t:0});
+      lastP=ts;
+    }
+    for(let i=pulses.length-1;i>=0;i--){
+      const p=pulses[i];
+      p.t+=.012;
+      if(p.t>=1){pulses.splice(i,1);continue;}
+      const x=p.l.x1+(p.l.x2-p.l.x1)*p.t;
+      const y=p.l.y1+(p.l.y2-p.l.y1)*p.t;
+      const gr=cx.createRadialGradient(x,y,0,x,y,9);
+      gr.addColorStop(0,p.l.c);gr.addColorStop(1,'rgba(0,0,0,0)');
+      cx.globalAlpha=.8;cx.beginPath();cx.arc(x,y,9,0,Math.PI*2);cx.fillStyle=gr;cx.fill();
+      cx.globalAlpha=1;cx.beginPath();cx.arc(x,y,2,0,Math.PI*2);cx.fillStyle=p.l.c;cx.fill();
+    }
+    cx.globalAlpha=1;
+    requestAnimationFrame(frame);
+  }
+
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    resize();
+    window.addEventListener('resize',resize);
+    requestAnimationFrame(frame);
+  }
+})();
+
+// ── Sticky nav ────────────────────────────────────────────────────────────────
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+// ── Scroll fade-in ────────────────────────────────────────────────────────────
+(function(){
+  const els=document.querySelectorAll('.fi');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(el=>el.classList.add('in'));
+    return;
+  }
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach((e,idx)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('in'),idx*80);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  els.forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
