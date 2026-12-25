@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blockopolis — Block Puzzle | McSchneider Design Studios</title>
-<meta name="description" content="Blockopolis is a block puzzle game: fill rows and columns to clear them, take on a new 3-minute Daily Rush every day, and race family and friends on your own private leaderboards. Free on iPhone, iPad and Android.">
+<meta name="description" content="Blockopolis is a block puzzle game: fill rows and columns to clear them, take on a new daily challenge, and race family and friends on your own private leaderboards. Free on iPhone, iPad and Android.">
 <link rel="canonical" href="https://www.mcschneiderdesigns.com/blockopolis/">
 
 <meta property="og:type" content="website">
@@ -12,14 +12,14 @@
 <meta property="og:url" content="https://www.mcschneiderdesigns.com/blockopolis/">
 <meta property="og:title" content="Blockopolis — Block Puzzle">
 <meta property="og:description" content="Fit the blocks, clear the board, and top today's 3-minute Daily Rush. Free on iPhone, iPad and Android.">
-<meta property="og:image" content="https://www.mcschneiderdesigns.com/blockopolis/img/og.jpg">
+<meta property="og:image" content="https://www.mcschneiderdesigns.com/blockopolis/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Blockopolis app icon, a smiling yellow block, beside screenshots of a game in progress and the Daily Rush intro screen.">
+<meta property="og:image:alt" content="The Blockopolis app icon, a smiling yellow block, beside screenshots of a ×15 combo and the four power-ups.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Blockopolis — Block Puzzle">
 <meta name="twitter:description" content="Fit the blocks, clear the board, and top today's 3-minute Daily Rush.">
-<meta name="twitter:image" content="https://www.mcschneiderdesigns.com/blockopolis/img/og.jpg">
+<meta name="twitter:image" content="https://www.mcschneiderdesigns.com/blockopolis/img/share.jpg">
 
 <link rel="icon" href="/icons/blockopolis.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,14 +118,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bk-soft);outline-of
 /* ── SHOTS ── */
 .shot{
   display:block;width:100%;height:auto;
-  border-radius:24px;border:1px solid var(--bk-border);
+  border-radius:20px;border:1px solid var(--bk-border);
   box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 46px rgba(123,102,217,.18);
   background:#1C1632;
   /* Reserve the box explicitly: an unloaded lazy image carrying srcset/sizes
      does not derive its aspect ratio from the width/height attributes. */
-  aspect-ratio:600/1203;
+  aspect-ratio:600/900;
 }
-.hero-shot{width:100%;max-width:320px;margin:0 auto}
+.hero-shot{width:100%;max-width:340px;margin:0 auto}
 
 /* ── SECTIONS ── */
 section{position:relative;z-index:1}
@@ -144,8 +144,8 @@ section{position:relative;z-index:1}
 .sec-title span{color:var(--bk-soft)}
 .sec-lede{font-size:16px;color:#8a8a95;line-height:1.8;max-width:580px;margin-top:16px}
 
-.split{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:60px;align-items:center;margin-top:48px}
-.split-rev{grid-template-columns:minmax(0,1fr) minmax(0,290px)}
+.split{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:60px;align-items:center;margin-top:48px}
+.split-rev{grid-template-columns:minmax(0,1fr) minmax(0,320px)}
 .split-rev .split-media{order:2}
 
 /* ── FEATURE LIST ── */
@@ -177,7 +177,7 @@ section{position:relative;z-index:1}
 .score span{font-size:13px;color:#8a8a95;line-height:1.5}
 
 /* ── PAIR (two shots side by side) ── */
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,290px));justify-content:center;gap:52px;margin-top:48px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));justify-content:center;gap:52px;margin-top:48px;align-items:start}
 .pair figure{margin:0}
 figcaption{
   font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;
@@ -224,7 +224,7 @@ footer{
   .split-rev .split-media{order:0}
   /* width:100% is required — auto side margins stop a grid item stretching,
      which would shrink-wrap it to an unloaded image's zero width */
-  .split-media,.hero-shot{width:100%;max-width:310px;margin-left:auto;margin-right:auto}
+  .split-media,.hero-shot{width:100%;max-width:320px;margin-left:auto;margin-right:auto}
 }
 @media(max-width:768px){
   nav{padding:14px 20px}
@@ -277,7 +277,7 @@ footer{
         <p class="bk-kicker">Block Puzzle</p>
       </div>
     </div>
-    <p class="hero-lede">Drag blocks onto the board and fill whole rows and columns to clear them. Play endless Classic games at your own pace, then take on <strong>a new 3-minute Daily Rush every day</strong> — the same board and pieces for everyone, so you can find out who in the family really is the best.</p>
+    <p class="hero-lede">Drag blocks onto the board and fill whole rows and columns to clear them. Chain clears into <strong>combos worth up to ×15</strong>, play endless Classic games at your own pace, then take on <strong>a new daily challenge</strong> — the same one for everyone, so you can find out who in the family really is the best.</p>
     <div class="store-row">
       <a href="https://apps.apple.com/us/app/blockopolis/id6830031803" class="store-btn" target="_blank" rel="noopener noreferrer">
         <svg width="18" height="22" viewBox="0 0 384 512" fill="#fff" aria-hidden="true" focusable="false"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
@@ -301,11 +301,11 @@ footer{
     </div>
   </div>
   <div class="hero-shot">
-    <img class="shot" src="img/gameplay.jpg"
-         srcset="img/gameplay.jpg 600w, img/gameplay@2x.jpg 981w"
-         sizes="(max-width:900px) 310px, 320px"
-         width="600" height="1203" fetchpriority="high" decoding="async"
-         alt="A Blockopolis game in progress: a score of 320 under a best of 51,400, an empty Reward Meter, and a sloth dozing on a branch above the 8 by 8 board. Orange, blue and pink blocks fill the lower rows, and three pieces wait in the tray below.">
+    <img class="shot" src="img/combos.jpg"
+         srcset="img/combos.jpg 600w, img/combos@2x.jpg 1080w"
+         sizes="(max-width:900px) 320px, 340px"
+         width="600" height="900" fetchpriority="high" decoding="async"
+         alt="A Blockopolis game with a whale breaching beside a sailboat above the board. The score reads 20,172 against a best of 200,000, the combo meter shows ×15, and the board has just been wiped clean with 'Combo ×15! +2,250' across it and a pink ×15 starburst at its corner. Three pieces wait in the tray.">
   </div>
 </header>
 
@@ -314,40 +314,29 @@ footer{
   <div class="sec-inner">
     <span class="sec-label fi">How it plays</span>
     <h2 class="sec-title fi fi-d1">Easy to pick up, <span>hard to put down</span></h2>
-    <p class="sec-lede fi fi-d2">If you've played a block puzzle before, you already know how to start. The fun is in chasing the big scores.</p>
+    <p class="sec-lede fi fi-d2">If you've played a block puzzle before, you already know how to start. The fun is in chaining clears together and saving a power-up for exactly the right moment.</p>
 
-    <div class="split">
-      <div class="split-media fi">
-        <img class="shot" src="img/home.jpg" loading="lazy" decoding="async"
-             srcset="img/home.jpg 600w, img/home@2x.jpg 981w"
-             sizes="(max-width:900px) 310px, 290px"
-             width="600" height="1203"
-             alt="The Blockopolis home screen: the name spelled out in coloured letter blocks with a googly-eyed yellow block on top, and the line 'Fill rows and columns to clear them!' Below are a green Classic button for endless play, an orange Daily Rush button showing today's best of 7,120, and buttons for the leaderboard, my groups, how to play and settings.">
+    <div class="feats feats-2col fi">
+      <div class="feat">
+        <h3>Three pieces at a time</h3>
+        <p>Drag each one onto the 8×8 board. Place all three and you get three more. The game ends when none of the pieces left will fit.</p>
       </div>
-      <div class="fi fi-d1">
-        <div class="feats">
-          <div class="feat">
-            <h3>Three pieces at a time</h3>
-            <p>Drag each one onto the 8×8 board. Place all three and you get three more. The game ends when none of the pieces left will fit.</p>
-          </div>
-          <div class="feat">
-            <h3>Fill a line, clear a line</h3>
-            <p>Complete any row or column and it clears. Clear several with one piece and the points climb fast.</p>
-          </div>
-          <div class="feat">
-            <h3>Classic: endless play</h3>
-            <p>No timer, no pressure — just you against your own high score. A game in progress saves itself, so you can put it down and pick it up later from the home screen.</p>
-          </div>
-          <div class="feat feat-gold">
-            <h3>Power-ups when you earn them</h3>
-            <p>Your points fill the Reward Meter. When it's full, choose a reward: <strong>Rotate</strong> to turn any piece in your tray, or <strong>Undo</strong> to take back your last round.</p>
-          </div>
-        </div>
+      <div class="feat">
+        <h3>Fill a line, clear a line</h3>
+        <p>Complete any row or column and it clears. Keep clearing on the moves that follow and your combo climbs, multiplying every point you score.</p>
+      </div>
+      <div class="feat">
+        <h3>Classic: endless play</h3>
+        <p>No timer, no pressure — just you against your own high score. A game in progress saves itself, so you can put it down and pick it up later.</p>
+      </div>
+      <div class="feat">
+        <h3>Easy to tell apart</h3>
+        <p>Every colour has its own pattern — waves, stripes, a weave, dots, ripples or crosshatching — so you can match blocks without relying on colour alone.</p>
       </div>
     </div>
 
     <div class="scores fi" role="list" aria-label="Scoring">
-      <div class="score" role="listitem"><b>×10</b><span>Keep clearing to build a combo multiplier</span></div>
+      <div class="score" role="listitem"><b>×15</b><span>Keep clearing to build a combo multiplier</span></div>
       <div class="score" role="listitem"><b>+300</b><span>Cross: a row and a column with one piece</span></div>
       <div class="score" role="listitem"><b>+750</b><span>Clear a line that's all one colour</span></div>
       <div class="score" role="listitem"><b>+2,000</b><span>Empty the whole board</span></div>
@@ -355,122 +344,169 @@ footer{
   </div>
 </section>
 
-<!-- ══ DAILY RUSH ══ -->
-<section id="daily" class="sec">
+<!-- ══ POWER-UPS ══ -->
+<section id="powerups" class="sec">
   <div class="sec-inner">
-    <span class="sec-label fi">Daily Rush</span>
-    <h2 class="sec-title fi fi-d1">Three minutes. <span>Same board for everyone.</span></h2>
-    <p class="sec-lede fi fi-d2">This is what makes Blockopolis different. Every day there's one new challenge, and everybody plays exactly the same one.</p>
+    <span class="sec-label fi">Power-ups</span>
+    <h2 class="sec-title fi fi-d1">Smash it. Swap it. <span>Clear it.</span></h2>
+    <p class="sec-lede fi fi-d2">Your points fill the Reward Meter. Fill it up and you choose a reward — one more way out of a tight spot.</p>
+
+    <div class="pair">
+      <figure class="fi">
+        <img class="shot" src="img/powerups.jpg" loading="lazy" decoding="async"
+             srcset="img/powerups.jpg 600w, img/powerups@2x.jpg 1080w"
+             sizes="(max-width:900px) 300px, 320px"
+             width="600" height="900"
+             alt="A Blockopolis game under a sloth hanging from a jungle branch. 'Cross combo ×2! +1,400' flashes across a busy board of patterned blocks, and Rotate, Undo, Smash and Swap buttons sit under the Reward Meter. Large Rotate, Undo, Smash and Swap buttons run along the bottom.">
+        <figcaption>Four power-ups</figcaption>
+      </figure>
+      <figure class="fi fi-d1">
+        <img class="shot" src="img/rewards.jpg" loading="lazy" decoding="async"
+             srcset="img/rewards.jpg 600w, img/rewards@2x.jpg 1080w"
+             sizes="(max-width:900px) 300px, 320px"
+             width="600" height="900"
+             alt="Bees, a dripping honeycomb and a summer meadow above the board, with the Reward Meter full. A 'Choose your reward' panel offers two cards: Rotate — rotate one piece to fit anywhere — and Swap — trade a piece for one of 3 others.">
+        <figcaption>Fill the meter, pick a reward</figcaption>
+      </figure>
+    </div>
+
+    <div class="feats feats-2col fi">
+      <div class="feat feat-gold">
+        <h3>Rotate</h3>
+        <p>Turn any piece in your tray so it fits where you need it.</p>
+      </div>
+      <div class="feat">
+        <h3>Undo</h3>
+        <p>Take back your last round — board, pieces, score and combo all go back where they were.</p>
+      </div>
+      <div class="feat">
+        <h3>Smash</h3>
+        <p>Break any single block on the board to open up the space you've been waiting for.</p>
+      </div>
+      <div class="feat">
+        <h3>Swap</h3>
+        <p>Trade a piece in your tray for one of three others, or keep the one you had.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DAILY CHALLENGES ══ -->
+<section id="daily" class="sec sec-alt">
+  <div class="sec-inner">
+    <span class="sec-label fi">Daily challenges</span>
+    <h2 class="sec-title fi fi-d1">A new challenge <span>every day</span></h2>
+    <p class="sec-lede fi fi-d2">At midnight a fresh challenge unlocks, and everybody plays the same one. Four kinds rotate through the week, so the week has some variety.</p>
 
     <div class="split split-rev">
       <div class="fi">
         <div class="feats">
           <div class="feat feat-gold">
-            <h3>A fair fight, every day</h3>
-            <p>Everyone gets the same board and the same pieces that day. Nobody wins on lucky pieces — the best score really is the best player.</p>
+            <h3>Daily Rush</h3>
+            <p>Three minutes to score as much as you can, with the same pieces for everyone. Only your first run counts on the leaderboard — the rest are practice.</p>
           </div>
           <div class="feat">
-            <h3>Your first run is the one that counts</h3>
-            <p>Only your first run of the day goes on the leaderboard. Play again as much as you like — those are practice.</p>
+            <h3>Daily Puzzle</h3>
+            <p>Six pieces, one board. Clear the whole thing using only what you're given.</p>
           </div>
           <div class="feat">
-            <h3>Always the full three minutes</h3>
-            <p>There are no power-ups in the Daily Rush. If no piece fits, the board wipes and you lose 250 points, but the clock keeps running.</p>
+            <h3>Clean Sweep</h3>
+            <p>Clear all the stone blocks off the board in as few pieces as you can.</p>
           </div>
           <div class="feat">
-            <h3>A new challenge at midnight</h3>
-            <p>The next Daily Rush unlocks at midnight Eastern time, and your first run each day is always ad-free.</p>
+            <h3>Daily 25</h3>
+            <p>Twenty-five pieces, and that's your lot. Make every one count.</p>
           </div>
         </div>
       </div>
       <div class="split-media fi fi-d1">
-        <img class="shot" src="img/daily-rush.jpg" loading="lazy" decoding="async"
-             srcset="img/daily-rush.jpg 600w, img/daily-rush@2x.jpg 981w"
-             sizes="(max-width:900px) 310px, 290px"
-             width="600" height="1203"
-             alt="The Daily Rush intro screen: 'A new challenge every day.' You have 3 minutes to score as many points as you can. Everyone gets the same board and pieces today. Your first run each day counts on the global leaderboard; replays are practice. No power-ups — if you get stuck, the board resets and you lose 250 points. A tip says combos, same-colour lines and clearing the whole board score big. 'Your ranked run is ready!' sits above Back and Start buttons.">
+        <img class="shot" src="img/schedule.jpg" loading="lazy" decoding="async"
+             srcset="img/schedule.jpg 600w, img/schedule@2x.jpg 1080w"
+             sizes="(max-width:900px) 300px, 320px"
+             width="600" height="900"
+             alt="The Blockopolis challenge schedule: a new challenge every day at 12:00 AM. Sunday Daily Rush, Monday Daily Puzzle, Tuesday Clean Sweep, Wednesday Daily 25, today highlighted as Daily Rush, Friday Clean Sweep, Saturday Daily 25. A key explains each: Daily Rush, 3 minutes with the same pieces for everyone; Daily Puzzle, clear the whole board with 6 given pieces; Clean Sweep, clear the stone blocks in the fewest pieces; Daily 25, 25 pieces — make every one count.">
       </div>
     </div>
   </div>
 </section>
 
 <!-- ══ LEADERBOARDS & REPLAYS ══ -->
-<section id="leaderboards" class="sec sec-alt">
+<section id="leaderboards" class="sec">
   <div class="sec-inner">
     <span class="sec-label fi">Leaderboards &amp; replays</span>
     <h2 class="sec-title fi fi-d1">See where you rank — <span>and how they did it</span></h2>
-    <p class="sec-lede fi fi-d2">Because everyone played the same board, you can watch exactly how the person above you got there.</p>
+    <p class="sec-lede fi fi-d2">Because everyone played the same challenge, you can watch exactly how the person above you got there.</p>
 
     <div class="pair">
       <figure class="fi">
-        <img class="shot" src="img/leaderboard.jpg" loading="lazy" decoding="async"
-             srcset="img/leaderboard.jpg 600w, img/leaderboard@2x.jpg 981w"
-             sizes="290px"
-             width="600" height="1203"
-             alt="The Blockopolis leaderboard with tabs for Daily Rush, All-Time and Weekly, and for Everyone or the Family group. A countdown reads 'New challenge in 6h 38m' beside a Yesterday button. Nine players are ranked by initials, from RDM on 12,390 down to SAM on 3,950, each with a play button to watch their run.">
+        <img class="shot" src="img/rankings.jpg" loading="lazy" decoding="async"
+             srcset="img/rankings.jpg 600w, img/rankings@2x.jpg 1080w"
+             sizes="(max-width:900px) 300px, 320px"
+             width="600" height="900"
+             alt="The Blockopolis leaderboard with tabs for Daily, All-Time and Weekly, and for Everyone, Family and Game Crew. 'Daily Rush — new in 4h 25m' sits beside a Yesterday button. Ten players are ranked by initials from AWL on 26,740 down to KIT on 4,540, with your own row, ERS in third on 23,660, highlighted.">
         <figcaption>Daily, weekly and all-time</figcaption>
       </figure>
       <figure class="fi fi-d1">
-        <img class="shot" src="img/replay.jpg" loading="lazy" decoding="async"
-             srcset="img/replay.jpg 600w, img/replay@2x.jpg 981w"
-             sizes="290px"
-             width="600" height="1203"
-             alt="A replay titled 'Shelly's Run — Today's Daily Rush replay', at a score of 240 with 2:51 left on the clock. The board shows the blocks placed so far and the three pieces in the tray, with speed, restart and close buttons below.">
-        <figcaption>Watch someone's run, move by move</figcaption>
+        <img class="shot" src="img/replays.jpg" loading="lazy" decoding="async"
+             srcset="img/replays.jpg 600w, img/replays@2x.jpg 1080w"
+             sizes="(max-width:900px) 300px, 320px"
+             width="600" height="900"
+             alt="A replay titled 'Adam's Run — Today's Daily Rush replay', with speed, restart and close buttons. The score is 60 with 2:58 on the clock, the first few blocks are on the board, and a large pink play badge sits at its corner.">
+        <figcaption>Watch the winning run</figcaption>
       </figure>
     </div>
 
     <div class="feats feats-2col fi">
       <div class="feat">
         <h3>Everyone, or just your people</h3>
-        <p>Flip between the global leaderboard and any of your groups, across today's Daily Rush, this week, or all time. Missed the end of the day? <strong>Yesterday</strong> shows the final results.</p>
+        <p>Flip between the global leaderboard and any of your groups, across today's challenge, this week, or all time. Missed the end of the day? <strong>Yesterday</strong> shows the final results.</p>
       </div>
       <div class="feat">
         <h3>Replay any run in your group</h3>
-        <p>Tap the play button next to a group member's Daily Rush score to watch their whole run, piece by piece, at the speed you choose. To keep things fair, today's runs only unlock once you've played today's challenge yourself.</p>
+        <p>Watch a group member's Daily Rush, piece by piece, at the speed you choose. To keep things fair, today's runs only unlock once you've played today's challenge yourself.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ══ GROUPS ══ -->
-<section id="groups" class="sec">
+<section id="groups" class="sec sec-alt">
   <div class="sec-inner">
-    <span class="sec-label fi">Groups</span>
-    <h2 class="sec-title fi fi-d1">A private leaderboard <span>for family &amp; friends</span></h2>
-    <p class="sec-lede fi fi-d2">Start a group, share the code, and you have your own little competition going — with its own leaderboards and bragging rights.</p>
+    <span class="sec-label fi">Groups &amp; taunts</span>
+    <h2 class="sec-title fi fi-d1">Play with family &amp; friends — <span>then rub it in</span></h2>
+    <p class="sec-lede fi fi-d2">Start a group, share the code, and you have your own little competition going — with its own leaderboards and plenty of bragging rights.</p>
 
     <div class="pair">
       <figure class="fi">
-        <img class="shot" src="img/groups.jpg" loading="lazy" decoding="async"
-             srcset="img/groups.jpg 600w, img/groups@2x.jpg 981w"
-             sizes="290px"
-             width="600" height="1203"
-             alt="The My Groups screen, headed 'Your own private leaderboards'. You appear as ERS, Eric, with a pencil to edit. One group, Family, is listed with invite code K7RM2X. Below are a 'Start a group' field with a Create button and a 'Join a group' invite-code field with a Join button.">
-        <figcaption>Start one, or join with a code</figcaption>
+        <img class="shot" src="img/crew.jpg" loading="lazy" decoding="async"
+             srcset="img/crew.jpg 600w, img/crew@2x.jpg 1080w"
+             sizes="(max-width:900px) 300px, 320px"
+             width="600" height="900"
+             alt="A group called Game Crew with invite code Q4TB9H and a Share button. A banner reads 'Adam taunted you: Better luck tomorrow!' with a Watch button. Nine members are listed by initials and first name, with green Playing badges beside the two playing right now and orange Taunt buttons beside three of them.">
+        <figcaption>See who's playing right now</figcaption>
       </figure>
       <figure class="fi fi-d1">
-        <img class="shot" src="img/group-playing.jpg" loading="lazy" decoding="async"
-             srcset="img/group-playing.jpg 600w, img/group-playing@2x.jpg 981w"
-             sizes="290px"
-             width="600" height="1203"
-             alt="The Family group page with invite code K7RM2X and a Share button, and a banner reading 'Today's Daily Rush is up for grabs — who'll top the board?' Eight members are listed by initials and name, with green Playing badges beside the two who are playing right now. Group Leaderboard, Leave Group and Back buttons sit below.">
-        <figcaption>See who's playing right now</figcaption>
+        <img class="shot" src="img/taunts.jpg" loading="lazy" decoding="async"
+             srcset="img/taunts.jpg 600w, img/taunts@2x.jpg 1080w"
+             sizes="(max-width:900px) 300px, 320px"
+             width="600" height="900"
+             alt="The Taunt Tab over the group page: 'You beat them — pick a line to send.' The choices are Too easy!, Better luck tomorrow!, Want lessons? Watch my run!, Is that all you've got?, I'll be here all week, and Bow down!, with a Cancel button below.">
+        <figcaption>Beat them? Rub it in</figcaption>
       </figure>
     </div>
 
     <div class="feats feats-2col fi">
       <div class="feat">
         <h3>Invite with a code</h3>
-        <p>Create a group from <strong>My Groups</strong> and tap <strong>Share</strong> to send its invite code to family and friends. They enter the code to join.</p>
-      </div>
-      <div class="feat">
-        <h3>Up to three groups</h3>
-        <p>One for the family, one for the office, one for the friends who take it far too seriously.</p>
+        <p>Create a group from <strong>My Groups</strong> and tap <strong>Share</strong> to send its invite code to family and friends. They enter the code to join — and you can be in up to five groups.</p>
       </div>
       <div class="feat feat-gold">
+        <h3>Send a taunt</h3>
+        <p>Beat someone in your group and you get to pick a line to send them — from "Too easy!" to "Bow down!" They can tap <strong>Watch</strong> to see exactly how you did it.</p>
+      </div>
+      <div class="feat">
         <h3>Who's on right now</h3>
-        <p>Each group shows who's playing at this moment, and congratulates the winner of yesterday's Daily Rush.</p>
+        <p>Each group shows who's playing at this moment, and congratulates yesterday's winner.</p>
       </div>
       <div class="feat">
         <h3>No account needed</h3>
